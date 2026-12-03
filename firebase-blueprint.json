@@ -1,0 +1,237 @@
+{
+  "entities": {
+    "UserAccount": {
+      "title": "UserAccount",
+      "description": "Registered HunarGhar user account with private PII and role.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID" },
+        "firstName": { "type": "string" },
+        "lastName": { "type": "string" },
+        "email": { "type": "string" },
+        "phone": { "type": "string" },
+        "city": { "type": "string" },
+        "role": { "type": "string", "enum": ["customer", "seller"] },
+        "status": { "type": "string", "enum": ["active", "suspended"] },
+        "photoUrl": { "type": "string" },
+        "language": { "type": "string", "enum": ["en", "ur"] },
+        "acceptedTerms": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Client writes FieldValue.serverTimestamp()" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Client writes FieldValue.serverTimestamp()" }
+      },
+      "required": ["userId", "firstName", "lastName", "email", "city", "role", "status", "acceptedTerms", "createdAt", "updatedAt"]
+    },
+    "SellerProfile": {
+      "title": "SellerProfile",
+      "description": "Public storefront and business profile for a woman entrepreneur.",
+      "type": "object",
+      "properties": {
+        "sellerId": { "type": "string" },
+        "fullName": { "type": "string" },
+        "businessName": { "type": "string" },
+        "city": { "type": "string" },
+        "area": { "type": "string" },
+        "bio": { "type": "string" },
+        "skills": { "type": "array" },
+        "businessDescription": { "type": "string" },
+        "availability": { "type": "string" },
+        "photoUrl": { "type": "string" },
+        "publicPhone": { "type": "string" },
+        "publicWhatsapp": { "type": "string" },
+        "publicEmail": { "type": "string" },
+        "showPhone": { "type": "boolean" },
+        "showWhatsapp": { "type": "boolean" },
+        "showEmail": { "type": "boolean" },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["sellerId", "fullName", "businessName", "city", "active", "createdAt", "updatedAt"]
+    },
+    "ProductListing": {
+      "title": "ProductListing",
+      "description": "Homemade product or home-based service listing.",
+      "type": "object",
+      "properties": {
+        "sellerId": { "type": "string" },
+        "sellerName": { "type": "string" },
+        "sellerPhotoUrl": { "type": "string" },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "categoryId": { "type": "string" },
+        "categoryName": { "type": "string" },
+        "pricePkr": { "type": "number" },
+        "city": { "type": "string" },
+        "deliveryAvailable": { "type": "boolean" },
+        "deliveryInfo": { "type": "string" },
+        "availabilityStatus": { "type": "string", "enum": ["available", "out_of_stock", "made_to_order"] },
+        "moderationStatus": { "type": "string", "enum": ["draft", "pending", "approved", "rejected"] },
+        "rejectionReason": { "type": "string" },
+        "images": { "type": "array" },
+        "publicPhone": { "type": "string" },
+        "publicWhatsapp": { "type": "string" },
+        "publicEmail": { "type": "string" },
+        "viewsCount": { "type": "integer" },
+        "favoritesCount": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["sellerId", "sellerName", "title", "description", "categoryId", "categoryName", "pricePkr", "city", "deliveryAvailable", "availabilityStatus", "moderationStatus", "viewsCount", "favoritesCount", "createdAt", "updatedAt"]
+    },
+    "FavoriteItem": {
+      "title": "FavoriteItem",
+      "description": "Saved product or service in a customer's favorites.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "productId": { "type": "string" },
+        "title": { "type": "string" },
+        "pricePkr": { "type": "number" },
+        "categoryName": { "type": "string" },
+        "sellerName": { "type": "string" },
+        "city": { "type": "string" },
+        "thumbnailUrl": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "productId", "title", "pricePkr", "categoryName", "sellerName", "city", "createdAt"]
+    },
+    "Enquiry": {
+      "title": "Enquiry",
+      "description": "Direct enquiry sent from a customer to a seller.",
+      "type": "object",
+      "properties": {
+        "customerId": { "type": "string" },
+        "sellerId": { "type": "string" },
+        "productId": { "type": "string" },
+        "productTitle": { "type": "string" },
+        "customerName": { "type": "string" },
+        "customerPhone": { "type": "string" },
+        "message": { "type": "string" },
+        "status": { "type": "string", "enum": ["unread", "read", "replied"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["customerId", "sellerId", "productId", "productTitle", "customerName", "customerPhone", "message", "status", "createdAt", "updatedAt"]
+    },
+    "Review": {
+      "title": "Review",
+      "description": "Verified customer rating and review linked to an enquiry.",
+      "type": "object",
+      "properties": {
+        "productId": { "type": "string" },
+        "sellerId": { "type": "string" },
+        "customerId": { "type": "string" },
+        "enquiryId": { "type": "string" },
+        "customerName": { "type": "string" },
+        "rating": { "type": "integer" },
+        "comment": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["productId", "sellerId", "customerId", "enquiryId", "customerName", "rating", "comment", "createdAt", "updatedAt"]
+    },
+    "NotificationItem": {
+      "title": "NotificationItem",
+      "description": "User notification for enquiries, listing moderation, and updates.",
+      "type": "object",
+      "properties": {
+        "recipientId": { "type": "string" },
+        "senderId": { "type": "string" },
+        "title": { "type": "string" },
+        "body": { "type": "string" },
+        "type": { "type": "string", "enum": ["enquiry", "listing_status", "account", "announcement"] },
+        "referenceId": { "type": "string" },
+        "read": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["recipientId", "senderId", "title", "body", "type", "read", "createdAt", "updatedAt"]
+    },
+    "ReportItem": {
+      "title": "ReportItem",
+      "description": "User-submitted report against a listing or seller.",
+      "type": "object",
+      "properties": {
+        "reporterId": { "type": "string" },
+        "reporterName": { "type": "string" },
+        "targetType": { "type": "string", "enum": ["product", "seller"] },
+        "targetId": { "type": "string" },
+        "targetTitle": { "type": "string" },
+        "reason": { "type": "string" },
+        "details": { "type": "string" },
+        "status": { "type": "string", "enum": ["open", "reviewed", "dismissed", "action_taken"] },
+        "adminNotes": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["reporterId", "reporterName", "targetType", "targetId", "targetTitle", "reason", "status", "createdAt", "updatedAt"]
+    },
+    "Category": {
+      "title": "Category",
+      "description": "Marketplace category metadata.",
+      "type": "object",
+      "properties": {
+        "nameEn": { "type": "string" },
+        "nameUr": { "type": "string" },
+        "sortOrder": { "type": "integer" }
+      },
+      "required": ["nameEn", "nameUr", "sortOrder"]
+    },
+    "BusinessTip": {
+      "title": "BusinessTip",
+      "description": "Educational guide for home-based women entrepreneurs.",
+      "type": "object",
+      "properties": {
+        "titleEn": { "type": "string" },
+        "titleUr": { "type": "string" },
+        "category": { "type": "string" },
+        "summaryEn": { "type": "string" },
+        "contentEn": { "type": "string" },
+        "contentUr": { "type": "string" }
+      },
+      "required": ["titleEn", "titleUr", "category", "summaryEn", "contentEn", "contentUr"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserAccount" },
+      "description": "Private user account documents indexed by Auth UID."
+    },
+    "/sellerProfiles/{sellerId}": {
+      "schema": { "$ref": "#/entities/SellerProfile" },
+      "description": "Public business profiles for sellers."
+    },
+    "/products/{productId}": {
+      "schema": { "$ref": "#/entities/ProductListing" },
+      "description": "Product and service listings."
+    },
+    "/users/{userId}/favorites/{productId}": {
+      "schema": { "$ref": "#/entities/FavoriteItem" },
+      "description": "Per-user saved favorite products."
+    },
+    "/enquiries/{enquiryId}": {
+      "schema": { "$ref": "#/entities/Enquiry" },
+      "description": "Customer-to-seller enquiries."
+    },
+    "/reviews/{reviewId}": {
+      "schema": { "$ref": "#/entities/Review" },
+      "description": "Verified reviews keyed by {productId}_{customerId}."
+    },
+    "/users/{userId}/notifications/{notificationId}": {
+      "schema": { "$ref": "#/entities/NotificationItem" },
+      "description": "Per-user notifications inbox."
+    },
+    "/reports/{reportId}": {
+      "schema": { "$ref": "#/entities/ReportItem" },
+      "description": "Moderation reports submitted by users."
+    },
+    "/categories/{categoryId}": {
+      "schema": { "$ref": "#/entities/Category" },
+      "description": "Marketplace categories."
+    },
+    "/businessTips/{tipId}": {
+      "schema": { "$ref": "#/entities/BusinessTip" },
+      "description": "Business tips and learning resources."
+    }
+  }
+}

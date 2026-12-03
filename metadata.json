@@ -1,0 +1,6 @@
+{
+  "name": "HunarGhar",
+  "description": "Your Skills, Your Home, Your Earnings. A marketplace empowering women entrepreneurs across Pakistan to showcase handmade products and home-based services.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
